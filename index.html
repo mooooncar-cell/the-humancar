@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>(주)더휴먼카 | 판교·분당·평택 요금표</title>
+<style>
+  :root {
+    --navy: #0c1b36; --blue: #1b56db; --blue-dark: #1442ad;
+    --bg: #f4f6fa; --card: #ffffff; --line: #e3e8f0;
+    --text: #111827; --muted: #5a6678; --accent-bg: #eef4ff;
+    --amber-bg: #fff7e6; --amber-text: #8a4b00;
+    --radius: 16px; --shadow: 0 8px 24px rgba(12, 27, 54, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line); padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; color: var(--navy); letter-spacing: -0.3px; }
+  .brand-mark { display: inline-flex; gap: 2px; align-items: center; }
+  .brand-mark i { display: block; width: 4px; height: 16px; background: var(--blue); transform: skewX(-18deg); border-radius: 1px; }
+  .top-tel { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .wrap { max-width: 960px; margin: 0 auto; padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .call-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  .call-chip { display: flex; flex-direction: column; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #f9fbfe; }
+  .call-chip small { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .call-chip strong { font-size: 15px; color: var(--navy); margin-top: 2px; letter-spacing: -0.2px; }
+  .hero { background: linear-gradient(155deg, #0b1933 0%, #152d5c 62%, #1d438f 100%); color: #fff; padding: 32px 20px 30px; }
+  .hero-loc { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #9ec0ff; margin-bottom: 10px; }
+  .hero h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.28; font-weight: 800; letter-spacing: -0.5px; }
+  .hero p { margin: 0 0 16px; font-size: 14px; color: rgba(255,255,255,0.88); }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .pill { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #fff; }
+  .hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 700; border: none; }
+  .btn-white { background: #fff; color: var(--navy); }
+  .btn-outline-white { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .btn-blue { background: var(--blue); color: #fff; }
+  section { padding: 24px 16px 0; }
+  .sec-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
+  .sec-sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .trust-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .trust-item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px; text-align: center; box-shadow: var(--shadow); }
+  .trust-item strong { display: block; font-size: 15px; color: var(--navy); }
+  .trust-item span { font-size: 11px; color: var(--muted); }
+  .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #e6ecf5; padding: 4px; border-radius: 12px; margin-bottom: 10px; }
+  .mode-btn { padding: 10px 8px; border-radius: 9px; border: none; background: transparent; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .mode-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(12,27,54,0.08); }
+  .search-box { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 14px; font-family: inherit; background: #fff; margin-bottom: 10px; color: var(--text); }
+  .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
+  .cat-tabs::-webkit-scrollbar { display: none; }
+  .cat-tab { flex: 0 0 auto; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .cat-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .notice-amber { background: var(--amber-bg); color: var(--amber-text); border: 1px solid #f4dfb4; border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+  .rate-group { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 14px; }
+  .rate-head { padding: 12px 16px; background: #f8fafd; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .rate-head strong { font-size: 15px; color: var(--navy); }
+  .rate-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .car-item { border-bottom: 1px solid var(--line); }
+  .car-item:last-child { border-bottom: none; }
+  .car-row { width: 100%; border: none; background: #fff; text-align: left; padding: 13px 15px; display: grid; gap: 9px; }
+  .car-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .car-name { font-size: 15px; font-weight: 800; color: var(--text); }
+  .car-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .badge-qty { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-left: 6px; background: #e7f0ff; color: var(--blue); vertical-align: middle; }
+  .badge-cond { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-left: 5px; background: #f1f5f9; color: #475569; vertical-align: middle; }
+  .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .price-cell { background: #f5f8fc; border-radius: 9px; padding: 7px 4px; text-align: center; }
+  .price-cell.hi { background: var(--accent-bg); }
+  .price-cell small { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+  .price-cell strong { display: block; font-size: 13px; color: var(--navy); margin-top: 1px; }
+  .price-cell.hi strong { color: var(--blue); }
+  .chev { color: var(--muted); font-size: 16px; font-weight: 700; line-height: 1; padding-top: 2px; }
+  .car-item.open .chev { transform: rotate(90deg); }
+  .car-detail { display: none; padding: 0 15px 14px; background: #fbfcfe; border-top: 1px dashed var(--line); }
+  .car-item.open .car-detail { display: block; }
+  .opt-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 8px; }
+  .opt-tag { font-size: 11px; font-weight: 600; color: #334155; background: #eef2f7; padding: 3px 8px; border-radius: 999px; }
+  .detail-note { font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
+  .detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .accident-card { background: linear-gradient(155deg, #102344 0%, #1c3a6e 100%); color: #fff; border-radius: var(--radius); padding: 20px 18px; box-shadow: var(--shadow); }
+  .accident-card h3 { margin: 0 0 6px; font-size: 19px; }
+  .accident-card p { margin: 0 0 12px; font-size: 13px; color: rgba(255,255,255,0.88); }
+  .acc-list { display: grid; gap: 7px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; }
+  .acc-list li { background: rgba(255,255,255,0.1); padding: 9px 12px; border-radius: 10px; }
+  .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 12px; }
+  .step small { font-size: 11px; font-weight: 800; color: var(--blue); }
+  .step strong { display: block; font-size: 14px; color: var(--navy); margin: 2px 0 3px; }
+  .step span { font-size: 12px; color: var(--muted); }
+  .info-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 16px; font-size: 13px; color: #334155; }
+  .info-card p { margin: 0 0 6px; }
+  .info-card p:last-child { margin-bottom: 0; }
+  .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255,255,255,0.98); border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 20px rgba(12,27,54,0.08); }
+  .bottom-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .b-btn { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; border-radius: 12px; border: none; font-size: 13px; font-weight: 800; }
+  .b-tel { background: var(--blue); color: #fff; }
+  .b-sms { background: var(--navy); color: #fff; }
+  .b-place { background: #03c75a; color: #fff; }
+  .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(12, 27, 54, 0.55); display: none; align-items: flex-end; justify-content: center; padding: 12px; }
+  .modal-bg.open { display: flex; }
+  .modal { width: 100%; max-width: 480px; background: #fff; border-radius: 20px; padding: 18px 16px 20px; max-height: 88vh; overflow-y: auto; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .modal-head h3 { margin: 0; font-size: 18px; color: var(--navy); }
+  .x-btn { border: none; background: #f1f5f9; width: 32px; height: 32px; border-radius: 999px; font-size: 18px; color: #334155; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  .field input, .field select, .field textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text); }
+  .field textarea { min-height: 76px; resize: vertical; }
+  .copy-preview { background: #f4f7fb; border: 1px solid #dce5f2; border-radius: 10px; padding: 10px; font-size: 12px; color: #1e293b; width: 100%; font-family: inherit; min-height: 84px; margin: 4px 0 8px; }
+  .copy-hint { font-size: 11px; color: var(--muted); text-align: center; margin: 0 0 8px; }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, 1fr); } .hero h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark"><i></i><i></i></span><span>(주)더휴먼카</span></div>
+  <a class="top-tel" href="tel:01036702271">📞 직통전화</a>
+</header>
+<div class="wrap">
+  <div class="call-strip">
+    <a class="call-chip" href="tel:01036702271"><small>유민재 이사 직통</small><strong>010-3670-2271</strong></a>
+    <a class="call-chip" href="tel:18008215"><small>대표번호 (09~20시)</small><strong>1800-8215</strong></a>
+  </div>
+  <section class="hero" style="padding:32px 20px 30px;">
+    <div class="hero-loc">PANGYO · BUNDANG · PYEONGTAEK</div>
+    <h1>전 차종 150대 실보유,<br>거품 없는 직영 요금표</h1>
+    <p>판교역 도보 5분 본사 직영 · 법인 출퇴근 · 현장 스타리아/쏠라티 · 수입차 사고대차. 세금계산서 발행과 배차 상담을 한 번에 도와드립니다.</p>
+    <div class="hero-badges">
+      <span class="pill">2022~2026년식 신형 위주</span>
+      <span class="pill">당일예약 가능 (2시간 전)</span>
+      <span class="pill">세금계산서 발행</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-white" href="tel:01036702271">바로 전화 상담</a>
+      <button class="btn btn-outline-white" type="button" onclick="openModal('')">간편 견적 문의</button>
+    </div>
+  </section>
+  <section>
+    <div class="trust-box">
+      <div class="trust-item"><strong>150대 실보유</strong><span>국산·승합·수입차</span></div>
+      <div class="trust-item"><strong>09:00~20:00</strong><span>일요일 휴무</span></div>
+      <div class="trust-item"><strong>판교역 5분</strong><span>딜리버리 지원</span></div>
+    </div>
+  </section>
+  <section id="rates">
+    <h2 class="sec-title">차종별 대여 요금표</h2>
+    <p class="sec-sub">차종을 누르면 기간별 1일 단가·주요 옵션·문의 버튼이 열립니다. (VAT 별도)</p>
+    <div class="mode-switch">
+      <button id="btn-short" class="mode-btn active" type="button" onclick="setMode('short')">단기 (1·10·15·30일)</button>
+      <button id="btn-long" class="mode-btn" type="button" onclick="setMode('long')">장기 (월 대여료)</button>
+    </div>
+    <input id="searchInput" class="search-box" type="search" placeholder="차종 검색 (예: 테슬라, BYD, 스타리아, 카니발)" oninput="renderRates()">
+    <div class="cat-tabs">
+      <button class="cat-tab active" type="button" onclick="filterCat('all', this)">전체 (31)</button>
+      <button class="cat-tab" type="button" onclick="filterCat('ev', this)">전기차</button>
+      <button class="cat-tab" type="button" onclick="filterCat('van', this)">승합·현장</button>
+      <button class="cat-tab" type="button" onclick="filterCat('sedan', this)">경차·세단</button>
+      <button class="cat-tab" type="button" onclick="filterCat('suv', this)">국산 SUV</button>
+      <button class="cat-tab" type="button" onclick="filterCat('import', this)">수입·프리미엄</button>
+    </div>
+    <div class="notice-amber">안내: 아래 요금은 기본 기준가(VAT 별도)입니다. 만 26세 이상 · 운전경력 국산 1년 / 수입 3년 이상 기준이며, 자차·성수기·딜리버리 조건은 상담 시 확정됩니다.</div>
+    <div id="rateContainer"></div>
+  </section>
+  <section>
+    <div class="accident-card">
+      <h3>교통사고 대차 · 무료 상담</h3>
+      <p>국산차부터 벤츠·BMW·레인지로버 수입차까지, 사고 처리와 동급 배차를 한 번에 안내해 드립니다.</p>
+      <ul class="acc-list">
+        <li>✓ 24시간 사고 접수·과실 상담 안내</li>
+        <li>✓ 정비공장 입고·출고 딜리버리 지원</li>
+        <li>✓ 벤츠 E200·GLE450·A6·벨라 등 수입차 즉시 배차</li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn btn-white" href="tel:01036702271">사고대차 전화</a>
+        <button class="btn btn-outline-white" type="button" onclick="openModal('사고대차 문의')">상담 문구 작성</button>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2 class="sec-title">예약 · 출고 절차</h2>
+    <p class="sec-sub">전화·문자 한 통이면 일정 확인부터 배차까지 빠르게 진행됩니다.</p>
+    <div class="steps">
+      <div class="step"><small>STEP 01</small><strong>차종·일정 문의</strong><span>날짜·기간·수령 위치 전달</span></div>
+      <div class="step"><small>STEP 02</small><strong>배차·견적 확정</strong><span>실차·세금계산서 여부 확인</span></div>
+      <div class="step"><small>STEP 03</small><strong>운전면허 확인</strong><span>만 26세 · 경력 조건 확인</span></div>
+      <div class="step"><small>STEP 04</small><strong>계약서 작성</strong><span>자차·약정거리 안내 후 서명</span></div>
+      <div class="step"><small>STEP 05</small><strong>배차 · 인도</strong><span>판교 본사 또는 딜리버리</span></div>
+      <div class="step"><small>STEP 06</small><strong>반납 · 정산</strong><span>차량 확인 후 간편 마무리</span></div>
+    </div>
+  </section>
+  <section>
+    <h2 class="sec-title">업체 정보 · 이용 조건</h2>
+    <div class="info-card">
+      <p><strong>상호</strong> 주식회사 더휴먼카 (성남본사)</p>
+      <p><strong>대표자</strong> 신정연, 윤태노</p>
+      <p><strong>사업자등록번호</strong> 450-87-02316</p>
+      <p><strong>주소</strong> 경기도 성남시 분당구 판교역로 109, B동 356호 (백현동, SK HUB 오피스텔)</p>
+      <p><strong>운영시간</strong> 평일·토요일 09:00 ~ 20:00 (일요일 휴무)</p>
+      <p><strong>당일예약</strong> 가능 (최소 차량 준비 시간 2시간)</p>
+      <p><strong>직통</strong> 010-3670-2271 / <strong>대표</strong> 1800-8215 / <strong>팩스</strong> 02-6280-7096</p>
+    </div>
+  </section>
+</div>
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <a class="b-btn b-tel" href="tel:01036702271">📞 전화 상담</a>
+    <a class="b-btn b-sms" href="sms:01036702271">💬 문자 상담</a>
+    <a class="b-btn b-place" href="https://map.naver.com/p/search/%EB%8D%94%ED%9C%B4%EB%A8%BC%EC%B9%B4%20%ED%8C%90%EA%B5%90" target="_blank" rel="noopener">N 플레이스</a>
+  </div>
+</div>
+<div id="inquiryModal" class="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head"><h3>간편 견적 문의</h3><button class="x-btn" type="button" onclick="closeModal()">×</button></div>
+    <div class="field"><label>차종</label><input id="inqCar" type="text" placeholder="예: 스타리아 11인승, 카니발, 레이"></div>
+    <div class="field"><label>이용 기간</label>
+      <select id="inqPeriod">
+        <option value="1~3일">1~3일 단기</option><option value="4~9일">4~9일</option><option value="10일" selected>10일</option>
+        <option value="15일">15일</option><option value="30일(한달)">30일 (한 달)</option><option value="2~12개월">장기 (2~12개월)</option>
+        <option value="24~60개월">장기 (24~60개월)</option><option value="사고대차">사고대차</option>
+      </select>
+    </div>
+    <div class="field"><label>수령 지역 · 희망 날짜</label><input id="inqArea" type="text" placeholder="예: 판교역 / 1월 2일 ~ 1월 12일"></div>
+    <div class="field"><label>추가 요청 (선택)</label><textarea id="inqMsg" placeholder="세금계산서 여부, 법인명, 딜리버리 요청 등"></textarea></div>
+    <div class="field"><label>문자·카톡 전송용 문구</label><textarea id="inqPreview" class="copy-preview" readonly></textarea><p class="copy-hint">위 문구를 길게 눌러 복사하거나, 아래 버튼으로 바로 연락하세요.</p></div>
+    <div class="detail-actions"><a class="btn btn-blue" href="tel:01036702271">전화 연결</a><a class="btn" style="background:var(--navy);color:#fff;" href="sms:01036702271">문자 앱 열기</a></div>
+  </div>
+</div>
+<script>
+const VEHICLES = [{"cat": "ev", "name": "테슬라 모델Y", "year": "2026", "fuel": "전기", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "열선시트", "통풍시트"], "d1": "20만", "d10": "120만", "d15": "135만", "m30": "198만", "m2_6": "196만", "m6_12": "194만", "m24": "192만", "m36": "190만", "note": "2~3일 180,000원/일 · 4~6일 160,000원/일 · 7~9일 140,000원/일 · 10~14일 120,000원/일 · 15~25일 90,000원/일 (VAT 별도)"}, {"cat": "ev", "name": "BYD 아토3", "year": "2026", "fuel": "전기", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "열선시트"], "d1": "10.5만", "d10": "63만", "d15": "70.5만", "m30": "105만", "m2_6": "104만", "m6_12": "103만", "m24": "102만", "m36": "101만", "note": "2~3일 94,000원/일 · 4~6일 84,000원/일 · 7~9일 74,000원/일 · 10~14일 63,000원/일 · 15~25일 47,000원/일 (VAT 별도)"}, {"cat": "ev", "name": "BYD 돌핀", "year": "2026", "fuel": "전기", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "열선시트"], "d1": "8.5만", "d10": "51만", "d15": "57만", "m30": "83만", "m2_6": "82만", "m6_12": "81만", "m24": "80만", "m36": "80만", "note": "2~3일 76,000원/일 · 4~6일 68,000원/일 · 7~9일 59,000원/일 · 10~14일 51,000원/일 · 15~25일 38,000원/일 (VAT 별도)"}, {"cat": "import", "name": "벤츠 CLS 300d", "year": "2023", "fuel": "경유", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "22만", "d10": "132만", "d15": "148.5만", "m30": "220만", "m2_6": "217만", "m6_12": "215만", "m24": "213만", "m36": "211만", "note": "2~3일 198,000원/일 · 4~6일 176,000원/일 · 7~9일 154,000원/일 · 10~14일 132,000원/일 · 15~25일 99,000원/일 (VAT 별도)"}, {"cat": "import", "name": "벤츠 E200 6세대", "year": "2026", "fuel": "휘발유", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "20만", "d10": "120만", "d15": "135만", "m30": "198만", "m2_6": "196만", "m6_12": "194만", "m24": "192만", "m36": "190만", "note": "2~3일 180,000원/일 · 4~6일 160,000원/일 · 7~9일 140,000원/일 · 10~14일 120,000원/일 · 15~25일 90,000원/일 (VAT 별도)"}, {"cat": "import", "name": "아우디 A6", "year": "2026", "fuel": "경유", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "20만", "d10": "120만", "d15": "135만", "m30": "198만", "m2_6": "196만", "m6_12": "194만", "m24": "192만", "m36": "190만", "note": "2~3일 180,000원/일 · 4~6일 160,000원/일 · 7~9일 140,000원/일 · 10~14일 120,000원/일 · 15~25일 90,000원/일 (VAT 별도)"}, {"cat": "import", "name": "BMW 520i", "year": "2026", "fuel": "휘발유", "age": 26, "exp": 3, "qty": 1, "opts": [], "d1": "20만", "d10": "120만", "d15": "135만", "m30": "198만", "m2_6": "196만", "m6_12": "194만", "m24": "192만", "m36": "190만", "note": "2~3일 180,000원/일 · 4~6일 160,000원/일 · 7~9일 140,000원/일 · 10~14일 120,000원/일 · 15~25일 90,000원/일 (VAT 별도)"}, {"cat": "import", "name": "벤츠 GLE450", "year": "2025", "fuel": "휘발유", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "31만", "d10": "186만", "d15": "210만", "m30": "309만", "m2_6": "304만", "m6_12": "301만", "m24": "299만", "m36": "296만", "note": "2~3일 279,000원/일 · 4~6일 248,000원/일 · 7~9일 217,000원/일 · 10~14일 186,000원/일 · 15~25일 140,000원/일 (VAT 별도)"}, {"cat": "import", "name": "제네시스 GV70", "year": "2025", "fuel": "휘발유", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "20만", "d10": "120만", "d15": "135만", "m30": "198만", "m2_6": "196만", "m6_12": "194만", "m24": "192만", "m36": "190만", "note": "2~3일 180,000원/일 · 4~6일 160,000원/일 · 7~9일 140,000원/일 · 10~14일 120,000원/일 · 15~25일 90,000원/일 (VAT 별도)"}, {"cat": "import", "name": "레인지로버 벨라 2.0", "year": "2025", "fuel": "휘발유", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "24만", "d10": "144만", "d15": "162만", "m30": "242만", "m2_6": "239만", "m6_12": "237만", "m24": "235만", "m36": "233만", "note": "2~3일 216,000원/일 · 4~6일 192,000원/일 · 7~9일 168,000원/일 · 10~14일 144,000원/일 · 15~25일 108,000원/일 (VAT 별도)"}, {"cat": "import", "name": "레인지로버 벨라 3.0", "year": "2025", "fuel": "휘발유", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "31만", "d10": "186만", "d15": "210만", "m30": "309만", "m2_6": "304만", "m6_12": "301만", "m24": "299만", "m36": "296만", "note": "2~3일 279,000원/일 · 4~6일 248,000원/일 · 7~9일 217,000원/일 · 10~14일 186,000원/일 · 15~25일 140,000원/일 (VAT 별도)"}, {"cat": "import", "name": "BMW 미니 5도어", "year": "2025", "fuel": "휘발유", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "14.5만", "d10": "87만", "d15": "97.5만", "m30": "143만", "m2_6": "142만", "m6_12": "140만", "m24": "139만", "m36": "138만", "note": "2~3일 130,000원/일 · 4~6일 116,000원/일 · 7~9일 102,000원/일 · 10~14일 87,000원/일 · 15~25일 65,000원/일 (VAT 별도)"}, {"cat": "import", "name": "BMW 미니 컨트리맨", "year": "2026", "fuel": "휘발유", "age": 26, "exp": 3, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "16.5만", "d10": "99만", "d15": "111만", "m30": "166만", "m2_6": "163만", "m6_12": "162만", "m24": "160만", "m36": "159만", "note": "2~3일 148,000원/일 · 4~6일 132,000원/일 · 7~9일 115,000원/일 · 10~14일 99,000원/일 · 15~25일 74,000원/일 (VAT 별도)"}, {"cat": "sedan", "name": "기아 모닝", "year": "2026", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "핸들열선", "열선시트", "통풍시트"], "d1": "6만", "d10": "36만", "d15": "40.5만", "m30": "61만", "m2_6": "60만", "m6_12": "60만", "m24": "59만", "m36": "59만", "note": "2~3일 54,000원/일 · 4~6일 48,000원/일 · 7~9일 42,000원/일 · 10~14일 36,000원/일 · 15~25일 27,000원/일 (VAT 별도)"}, {"cat": "sedan", "name": "기아 레이", "year": "2026", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "7만", "d10": "42만", "d15": "48만", "m30": "72만", "m2_6": "71만", "m6_12": "70만", "m24": "70만", "m36": "69만", "note": "2~3일 63,000원/일 · 4~6일 56,000원/일 · 7~9일 49,000원/일 · 10~14일 42,000원/일 · 15~25일 32,000원/일 (VAT 별도)"}, {"cat": "sedan", "name": "현대 캐스퍼", "year": "2022", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "7만", "d10": "42만", "d15": "48만", "m30": "72만", "m2_6": "71만", "m6_12": "70만", "m24": "70만", "m36": "69만", "note": "2~3일 63,000원/일 · 4~6일 56,000원/일 · 7~9일 49,000원/일 · 10~14일 42,000원/일 · 15~25일 32,000원/일 (VAT 별도)"}, {"cat": "sedan", "name": "현대 아반떼 CN7", "year": "2025", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "8.5만", "d10": "51만", "d15": "57만", "m30": "83만", "m2_6": "82만", "m6_12": "81만", "m24": "80만", "m36": "80만", "note": "2~3일 76,000원/일 · 4~6일 68,000원/일 · 7~9일 59,000원/일 · 10~14일 51,000원/일 · 15~25일 38,000원/일 (VAT 별도)"}, {"cat": "sedan", "name": "기아 K5 4세대", "year": "2023", "fuel": "LPG", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "9.5만", "d10": "57만", "d15": "64.5만", "m30": "94만", "m2_6": "93만", "m6_12": "92만", "m24": "91만", "m36": "90만", "note": "2~3일 86,000원/일 · 4~6일 76,000원/일 · 7~9일 66,000원/일 · 10~14일 57,000원/일 · 15~25일 43,000원/일 (VAT 별도)"}, {"cat": "sedan", "name": "기아 K8 FL", "year": "2026", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "11만", "d10": "66만", "d15": "75만", "m30": "110만", "m2_6": "109만", "m6_12": "108만", "m24": "107만", "m36": "106만", "note": "2~3일 99,000원/일 · 4~6일 88,000원/일 · 7~9일 77,000원/일 · 10~14일 66,000원/일 · 15~25일 50,000원/일 (VAT 별도)"}, {"cat": "suv", "name": "르노 아르카나", "year": "2025", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 2, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "8.5만", "d10": "51만", "d15": "57만", "m30": "83만", "m2_6": "82만", "m6_12": "81만", "m24": "80만", "m36": "80만", "note": "2~3일 76,000원/일 · 4~6일 68,000원/일 · 7~9일 59,000원/일 · 10~14일 51,000원/일 · 15~25일 38,000원/일 (VAT 별도)"}, {"cat": "suv", "name": "KGM 티볼리", "year": "2025", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "핸들열선", "열선시트"], "d1": "7만", "d10": "42만", "d15": "48만", "m30": "72만", "m2_6": "71만", "m6_12": "70만", "m24": "70만", "m36": "69만", "note": "2~3일 63,000원/일 · 4~6일 56,000원/일 · 7~9일 49,000원/일 · 10~14일 42,000원/일 · 15~25일 32,000원/일 (VAT 별도)"}, {"cat": "suv", "name": "기아 셀토스", "year": "2026", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 1, "opts": [], "d1": "9.5만", "d10": "57만", "d15": "64.5만", "m30": "94만", "m2_6": "93만", "m6_12": "92만", "m24": "91만", "m36": "90만", "note": "2~3일 86,000원/일 · 4~6일 76,000원/일 · 7~9일 66,000원/일 · 10~14일 57,000원/일 · 15~25일 43,000원/일 (VAT 별도)"}, {"cat": "suv", "name": "기아 스포티지", "year": "2026", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "9.5만", "d10": "57만", "d15": "64.5만", "m30": "94만", "m2_6": "93만", "m6_12": "92만", "m24": "91만", "m36": "90만", "note": "2~3일 86,000원/일 · 4~6일 76,000원/일 · 7~9일 66,000원/일 · 10~14일 57,000원/일 · 15~25일 43,000원/일 (VAT 별도)"}, {"cat": "suv", "name": "기아 쏘렌토", "year": "2026", "fuel": "경유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "10.5만", "d10": "63만", "d15": "70.5만", "m30": "105만", "m2_6": "104만", "m6_12": "103만", "m24": "102만", "m36": "101만", "note": "2~3일 94,000원/일 · 4~6일 84,000원/일 · 7~9일 74,000원/일 · 10~14일 63,000원/일 · 15~25일 47,000원/일 (VAT 별도)"}, {"cat": "suv", "name": "르노 그랑 콜레오스 (가솔린)", "year": "2026", "fuel": "휘발유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "10.5만", "d10": "63만", "d15": "70.5만", "m30": "105만", "m2_6": "104만", "m6_12": "103만", "m24": "102만", "m36": "101만", "note": "2~3일 94,000원/일 · 4~6일 84,000원/일 · 7~9일 74,000원/일 · 10~14일 63,000원/일 · 15~25일 47,000원/일 (VAT 별도)"}, {"cat": "suv", "name": "르노 그랑 콜레오스 (하이브리드)", "year": "2026", "fuel": "하이브리드", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "11.5만", "d10": "69만", "d15": "78만", "m30": "116만", "m2_6": "114만", "m6_12": "113만", "m24": "112만", "m36": "111만", "note": "2~3일 104,000원/일 · 4~6일 92,000원/일 · 7~9일 80,000원/일 · 10~14일 69,000원/일 · 15~25일 52,000원/일 (VAT 별도)"}, {"cat": "van", "name": "기아 카니발 4세대 FL 9인승", "year": "2024", "fuel": "경유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "16.5만", "d10": "99만", "d15": "111만", "m30": "165만", "m2_6": "163만", "m6_12": "162만", "m24": "160만", "m36": "159만", "note": "2~3일 148,000원/일 · 4~6일 132,000원/일 · 7~9일 115,000원/일 · 10~14일 99,000원/일 · 15~25일 74,000원/일 (VAT 별도)"}, {"cat": "van", "name": "기아 카니발 4세대 9인승", "year": "2022", "fuel": "경유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "14.5만", "d10": "87만", "d15": "97.5만", "m30": "143만", "m2_6": "142만", "m6_12": "140만", "m24": "139만", "m36": "138만", "note": "2~3일 130,000원/일 · 4~6일 116,000원/일 · 7~9일 102,000원/일 · 10~14일 87,000원/일 · 15~25일 65,000원/일 (VAT 별도)"}, {"cat": "van", "name": "현대 스타리아 9인승 라운지", "year": "2025", "fuel": "하이브리드", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "20만", "d10": "120만", "d15": "135만", "m30": "198만", "m2_6": "196만", "m6_12": "194만", "m24": "192만", "m36": "190만", "note": "2~3일 180,000원/일 · 4~6일 160,000원/일 · 7~9일 140,000원/일 · 10~14일 120,000원/일 · 15~25일 90,000원/일 (VAT 별도)"}, {"cat": "van", "name": "현대 스타리아 11인승 투어러", "year": "2024", "fuel": "경유", "age": 26, "exp": 1, "qty": 1, "opts": ["카플레이", "후방카메라", "차선이탈", "핸들열선", "열선시트"], "d1": "16.5만", "d10": "99만", "d15": "111만", "m30": "166만", "m2_6": "163만", "m6_12": "162만", "m24": "160만", "m36": "159만", "note": "2~3일 148,000원/일 · 4~6일 132,000원/일 · 7~9일 115,000원/일 · 10~14일 99,000원/일 · 15~25일 74,000원/일 (VAT 별도)"}, {"cat": "van", "name": "현대 쏠라티", "year": "2024", "fuel": "경유", "age": 26, "exp": 1, "qty": 1, "opts": ["후방카메라", "차선이탈", "열선시트"], "d1": "24만", "d10": "144만", "d15": "162만", "m30": "242만", "m2_6": "239만", "m6_12": "237만", "m24": "235만", "m36": "233만", "note": "2~3일 216,000원/일 · 4~6일 192,000원/일 · 7~9일 168,000원/일 · 10~14일 144,000원/일 · 15~25일 108,000원/일 (VAT 별도)"}];
+let mode = 'short', catFilter = 'all';
+function setMode(m) {
+  mode = m;
+  document.getElementById('btn-short').classList.toggle('active', m === 'short');
+  document.getElementById('btn-long').classList.toggle('active', m === 'long');
+  renderRates();
+}
+function filterCat(c, el) {
+  catFilter = c;
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderRates();
+}
+function renderRates() {
+  const container = document.getElementById('rateContainer');
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const groups = [
+    { key: 'ev', title: '전기차 (테슬라 · BYD)' },
+    { key: 'van', title: '승합·현장 (카니발·스타리아·쏠라티)' },
+    { key: 'sedan', title: '경차·세단' },
+    { key: 'suv', title: '국산 SUV' },
+    { key: 'import', title: '수입·프리미엄' }
+  ];
+  let html = '', shown = 0;
+  for (const g of groups) {
+    if (catFilter !== 'all' && catFilter !== g.key) continue;
+    const list = VEHICLES.filter(v => v.cat === g.key && (!q || v.name.toLowerCase().includes(q) || v.fuel.toLowerCase().includes(q)));
+    if (!list.length) continue;
+    shown += list.length;
+    html += `<div class="rate-group"><div class="rate-head"><strong>${g.title}</strong><span>${list.length}개 차종</span></div>`;
+    for (const v of list) {
+      const qtyBadge = v.qty > 1 ? `<span class="badge-qty">${v.qty}대 보유</span>` : '';
+      const condBadge = `<span class="badge-cond">${v.age}세·${v.exp}년</span>`;
+      const cells = mode === 'short'
+        ? `<div class="price-cell"><small>1일</small><strong>${v.d1}</strong></div><div class="price-cell"><small>10일</small><strong>${v.d10}</strong></div><div class="price-cell"><small>15일</small><strong>${v.d15}</strong></div><div class="price-cell hi"><small>30일(월)</small><strong>${v.m30}</strong></div>`
+        : `<div class="price-cell hi"><small>2~6개월</small><strong>${v.m2_6}</strong></div><div class="price-cell"><small>6~12개월</small><strong>${v.m6_12}</strong></div><div class="price-cell"><small>24개월</small><strong>${v.m24}</strong></div><div class="price-cell"><small>36개월</small><strong>${v.m36}</strong></div>`;
+      const optHtml = v.opts.length ? `<div class="opt-tags">${v.opts.map(o => `<span class="opt-tag">${o}</span>`).join('')}</div>` : '';
+      html += `<div class="car-item"><button type="button" class="car-row" onclick="this.parentElement.classList.toggle('open')"><div class="car-top"><div><div class="car-name">${v.name}${qtyBadge}${condBadge}</div><div class="car-meta">${v.year}년식 · ${v.fuel}</div></div><span class="chev">›</span></div><div class="price-grid">${cells}</div></button><div class="car-detail">${optHtml}<p class="detail-note">${v.note}</p><div class="detail-actions"><button type="button" class="btn btn-blue" onclick="openModal('${v.name}')">이 차량으로 문의</button><a class="btn" style="background:#eef2f7;color:var(--navy);" href="tel:01036702271">전화 상담</a></div></div></div>`;
+    }
+    html += `</div>`;
+  }
+  container.innerHTML = shown ? html : `<div class="info-card" style="text-align:center;color:var(--muted);">검색된 차종이 없습니다.</div>`;
+}
+function openModal(car) { document.getElementById('inqCar').value = car || ''; updatePreview(); document.getElementById('inquiryModal').classList.add('open'); }
+function closeModal() { document.getElementById('inquiryModal').classList.remove('open'); }
+function updatePreview() {
+  const car = document.getElementById('inqCar').value.trim() || '미정';
+  const period = document.getElementById('inqPeriod').value;
+  const area = document.getElementById('inqArea').value.trim() || '미입력';
+  const msg = document.getElementById('inqMsg').value.trim();
+  let txt = `[더휴먼카 견적문의]\n차종: ${car}\n기간: ${period}\n지역·날짜: ${area}`;
+  if (msg) txt += `\n내용: ${msg}`;
+  document.getElementById('inqPreview').value = txt;
+}
+['inqCar', 'inqPeriod', 'inqArea', 'inqMsg'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updatePreview);
+  document.getElementById(id).addEventListener('change', updatePreview);
+});
+renderRates();
+</script>
+</body>
+</html>
