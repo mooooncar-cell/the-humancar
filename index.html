@@ -35,7 +35,11 @@
   .call-chip { display: flex; flex-direction: column; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #f9fbfe; }
   .call-chip small { font-size: 11px; color: var(--muted); font-weight: 600; }
   .call-chip strong { font-size: 15px; color: var(--navy); margin-top: 2px; letter-spacing: -0.2px; }
-  .hero { background: linear-gradient(155deg, #0b1933 0%, #152d5c 62%, #1d438f 100%); color: #fff; padding: 32px 20px 30px; }
+  .hero { position: relative; overflow: hidden; background: #0b1933 linear-gradient(155deg, #0b1933 0%, #152d5c 62%, #1d438f 100%); color: #fff; padding: 32px 20px 30px; }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 58%; z-index: 0; pointer-events: none; }
+  .hero-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(10,22,48,0.68) 0%, rgba(10,22,48,0.78) 100%); }
+  .hero > :not(.hero-video):not(.hero-shade) { position: relative; z-index: 2; }
+  @media (max-width: 480px) { .hero-video { object-position: 60% 60%; } }
   .hero-loc { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #9ec0ff; margin-bottom: 10px; }
   .hero h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.28; font-weight: 800; letter-spacing: -0.5px; }
   .hero p { margin: 0 0 16px; font-size: 14px; color: rgba(255,255,255,0.88); }
@@ -133,6 +137,8 @@
     <a class="call-chip" href="tel:18008215"><small>대표번호 (09~20시)</small><strong>1800-8215</strong></a>
   </div>
   <section class="hero" style="padding:32px 20px 30px;">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="./assets/hero-tesla-poster.jpg" src="./assets/hero-tesla.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-loc">PANGYO · BUNDANG · PYEONGTAEK</div>
     <h1>전 차종 150대 실보유,<br>거품 없는 직영 요금표</h1>
     <p>판교역 도보 5분 본사 직영 · 법인 출퇴근 · 현장 스타리아/쏠라티 · 수입차 사고대차. 세금계산서 발행과 배차 상담을 한 번에 도와드립니다.</p>
@@ -297,6 +303,20 @@ function updatePreview() {
   document.getElementById(id).addEventListener('change', updatePreview);
 });
 renderRates();
+(function () {
+  var hv = document.querySelector('.hero-video');
+  if (!hv) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { hv.removeAttribute('autoplay'); hv.pause(); return; }
+  hv.muted = true; hv.defaultMuted = true; hv.loop = true;
+  var tryPlay = function () { var p = hv.play(); if (p && p.catch) p.catch(function () {}); };
+  tryPlay();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+  window.addEventListener('pageshow', tryPlay);
+  var firstTouch = function () { tryPlay(); window.removeEventListener('touchstart', firstTouch); window.removeEventListener('click', firstTouch); };
+  window.addEventListener('touchstart', firstTouch, { passive: true });
+  window.addEventListener('click', firstTouch);
+})();
 </script>
 </body>
 </html>
