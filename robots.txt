@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mooooncar-cell.github.io/the-humancar/sitemap.xml
