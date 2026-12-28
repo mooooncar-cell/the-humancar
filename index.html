@@ -131,6 +131,25 @@
   }
   @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, 1fr); } .hero h1 { font-size: 32px; } }
 </style>
+<!-- Danggeun Market Code -->
+<script>
+  (function (w, d) { if (w.karrotPixel) return; var k = { stub: true, queue: [] }; k.init = function () { k.queue.push(['init', arguments, Date.now()]); }; k.track = function () { k.queue.push(['track', arguments, Date.now()]); }; w.karrotPixel = k; var s = d.createElement('script'); s.async = true; s.src = 'https://karrot-pixel.business.daangn.com/karrot-pixel.js'; var f = d.getElementsByTagName('script')[0]; f && f.parentNode ? f.parentNode.insertBefore(s, f) : d.head.appendChild(s); })(window, document);
+  window.karrotPixel.init('1798417706804111001');
+  window.karrotPixel.track('ViewPage');
+</script>
+<!-- End Danggeun Market Code -->
+<script>
+  (function () {
+    function dpTrack(name) {
+      try { if (window.karrotPixel && typeof window.karrotPixel.track === 'function') window.karrotPixel.track(name); } catch (e) {}
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="sms:"]') : null;
+      if (a) dpTrack('Lead');
+    }, true);
+    window.dpTrackLead = function () { dpTrack('Lead'); };
+  })();
+</script>
 </head>
 <body>
 <header class="topbar">
@@ -293,7 +312,7 @@ function renderRates() {
   }
   container.innerHTML = shown ? html : `<div class="info-card" style="text-align:center;color:var(--muted);">검색된 차종이 없습니다.</div>`;
 }
-function openModal(car) { document.getElementById('inqCar').value = car || ''; updatePreview(); document.getElementById('inquiryModal').classList.add('open'); }
+function openModal(car) { document.getElementById('inqCar').value = car || ''; updatePreview(); document.getElementById('inquiryModal').classList.add('open'); if (window.dpTrackLead) window.dpTrackLead(); }
 function closeModal() { document.getElementById('inquiryModal').classList.remove('open'); }
 function updatePreview() {
   const car = document.getElementById('inqCar').value.trim() || '미정';
