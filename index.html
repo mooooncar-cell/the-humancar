@@ -50,6 +50,9 @@
   .btn-white { background: #fff; color: var(--navy); }
   .btn-outline-white { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
   .btn-blue { background: var(--blue); color: #fff; }
+  .btn-kakao { background: #fee500; color: #191919; font-weight: 800; gap: 6px; }
+  .btn-kakao:active { background: #f6dc00; }
+  .hero-cta .btn-kakao { grid-column: 1 / -1; }
   section { padding: 24px 16px 0; }
   .sec-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
   .sec-sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
@@ -106,11 +109,17 @@
   .info-card p { margin: 0 0 6px; }
   .info-card p:last-child { margin-bottom: 0; }
   .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255,255,255,0.98); border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 20px rgba(12,27,54,0.08); }
-  .bottom-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .b-btn { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; border-radius: 12px; border: none; font-size: 13px; font-weight: 800; }
+  .bottom-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .b-btn { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 0 2px; border-radius: 12px; border: none; font-size: 12px; font-weight: 800; white-space: nowrap; letter-spacing: -0.2px; }
+  .b-btn svg { flex: 0 0 auto; }
   .b-tel { background: var(--blue); color: #fff; }
   .b-sms { background: var(--navy); color: #fff; }
+  .b-kakao { background: #fee500; color: #191919; }
   .b-place { background: #03c75a; color: #fff; }
+  @media (min-width: 480px) { .bottom-inner { gap: 8px; } .b-btn { font-size: 13px; gap: 5px; } }
+  @media (max-width: 360px) { .bottom-inner { gap: 4px; } .b-btn { font-size: 11px; gap: 3px; } }
+  .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translate(-50%, 10px); z-index: 80; width: max-content; max-width: min(92vw, 420px); background: #191919; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.5; padding: 12px 16px; border-radius: 14px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); text-align: center; white-space: pre-line; opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility .2s; pointer-events: none; }
+  .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
   .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(12, 27, 54, 0.55); display: none; align-items: flex-end; justify-content: center; padding: 12px; }
   .modal-bg.open { display: flex; }
   .modal { width: 100%; max-width: 480px; background: #fff; border-radius: 20px; padding: 18px 16px 20px; max-height: 88vh; overflow-y: auto; }
@@ -175,6 +184,7 @@
     <div class="hero-cta">
       <a class="btn btn-white" href="tel:01036702271">바로 전화 상담</a>
       <button class="btn btn-outline-white" type="button" onclick="openModal('')">간편 견적 문의</button>
+      <button class="btn btn-kakao" type="button" onclick="kakaoInquiry()"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.2-.2 1.3-.8 2.6-1.6 3.5-.2.2 0 .6.3.5 2-.5 3.8-1.3 5-2.1.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>카톡 문의 (번호 자동 복사)</button>
     </div>
   </section>
   <section>
@@ -247,9 +257,11 @@
   <div class="bottom-inner">
     <a class="b-btn b-tel" href="tel:01036702271">📞 전화 상담</a>
     <a class="b-btn b-sms" href="sms:01036702271">💬 문자 상담</a>
+    <button class="b-btn b-kakao" type="button" onclick="kakaoInquiry()"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.2-.2 1.3-.8 2.6-1.6 3.5-.2.2 0 .6.3.5 2-.5 3.8-1.3 5-2.1.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>카톡 문의</button>
     <a class="b-btn b-place" href="https://map.naver.com/p/search/%EB%8D%94%ED%9C%B4%EB%A8%BC%EC%B9%B4%20%ED%8C%90%EA%B5%90" target="_blank" rel="noopener">N 플레이스</a>
   </div>
 </div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="inquiryModal" class="modal-bg" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <div class="modal-head"><h3>간편 견적 문의</h3><button class="x-btn" type="button" onclick="closeModal()">×</button></div>
@@ -342,6 +354,59 @@ renderRates();
   window.addEventListener('touchstart', firstTouch, { passive: true });
   window.addEventListener('click', firstTouch);
 })();
+</script>
+<script>
+// 카카오톡 오픈채팅/채널 URL이 생기면 아래 한 줄만 채우면 '카톡 문의' 버튼이 바로 연결됩니다. (비어 있으면 번호 복사 + 안내)
+const KAKAO_OPENCHAT_URL = '';
+const KAKAO_PHONE = '010-3670-2271';
+const KAKAO_PHONE_RAW = '01036702271';
+function legacyCopyText(text) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) { return false; }
+}
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopyText(text); });
+  }
+  return Promise.resolve(legacyCopyText(text));
+}
+var kakaoToastTimer = null;
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(kakaoToastTimer);
+  kakaoToastTimer = setTimeout(function () { t.classList.remove('show'); }, 4000);
+}
+function kakaoInquiry() {
+  // 당근 픽셀 Lead 전환 이벤트 (기존 helper 재사용 → 클릭 1회당 1건)
+  if (window.dpTrackLead) window.dpTrackLead();
+  else { try { if (window.karrotPixel && typeof window.karrotPixel.track === 'function') window.karrotPixel.track('Lead'); } catch (e) {} }
+  if (KAKAO_OPENCHAT_URL) {
+    window.open(KAKAO_OPENCHAT_URL, '_blank', 'noopener');
+    return;
+  }
+  copyText(KAKAO_PHONE_RAW).then(function (ok) {
+    showToast(ok
+      ? '유민재 이사 번호(' + KAKAO_PHONE + ')가 복사됐어요!\n카톡 친구 추가 후 편하게 문의 주세요.'
+      : '유민재 이사 번호: ' + KAKAO_PHONE + '\n카톡 친구 추가 후 문의 주세요.');
+  });
+}
 </script>
 </body>
 </html>
