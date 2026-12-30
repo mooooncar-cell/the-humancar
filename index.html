@@ -302,7 +302,12 @@
   .btn-blue { background: var(--blue); color: #fff; }
   .btn-kakao { background: #fee500; color: #191919; font-weight: 800; gap: 6px; }
   .btn-kakao:active { background: #f6dc00; }
-  .hero-cta .btn-kakao { grid-column: 1 / -1; }
+  .btn-gold { background: #ffd166; color: #14264a; font-weight: 800; }
+  .btn-gold:active { background: #f5c14e; }
+  .hero-cta .btn-wide { grid-column: 1 / -1; }
+  .hero-quick { margin-top: 12px; text-align: center; }
+  .hero-kakao-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 4px; border: none; background: none; color: rgba(255,255,255,0.92); font-size: 12.5px; font-weight: 700; letter-spacing: -0.2px; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
+  @media (max-width: 400px) { .hero-cta .btn { padding: 0 8px; font-size: 14px; letter-spacing: -0.3px; } }
   section { padding: 24px 16px 0; }
   .sec-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
   .sec-sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
@@ -440,9 +445,12 @@
       <span class="pill">세금계산서 발행</span>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-white" href="tel:01036702271">바로 전화 상담</a>
-      <button class="btn btn-outline-white" type="button" onclick="openModal('')">간편 견적 문의</button>
-      <button class="btn btn-kakao" type="button" onclick="kakaoInquiry()"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.2-.2 1.3-.8 2.6-1.6 3.5-.2.2 0 .6.3.5 2-.5 3.8-1.3 5-2.1.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>카톡 문의 (번호 자동 복사)</button>
+      <a class="btn btn-white" href="tel:01036702271">📞 바로 전화 걸기</a>
+      <a class="btn btn-gold" href="sms:01036702271?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%8D%94%ED%9C%B4%EB%A8%BC%EC%B9%B4%20%EB%A0%8C%ED%8A%B8%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%28%ED%9D%AC%EB%A7%9D%20%EC%B0%A8%EC%A2%85%2F%EA%B8%B0%EA%B0%84%3A%20%29">💬 바로 문자 보내기</a>
+      <button class="btn btn-outline-white btn-wide" type="button" onclick="openModal('')">간편 견적 문의</button>
+    </div>
+    <div class="hero-quick">
+      <button id="heroKakaoLink" class="hero-kakao-link" type="button" onclick="kakaoInquiry()"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.2-.2 1.3-.8 2.6-1.6 3.5-.2.2 0 .6.3.5 2-.5 3.8-1.3 5-2.1.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>카톡 문의는 번호 복사 (카톡 검색)</button>
     </div>
   </section>
   <section>
@@ -544,8 +552,8 @@
 <div class="bottom-bar">
   <div class="bottom-inner">
     <a class="b-btn b-tel" href="tel:01036702271">📞 전화 상담</a>
-    <a class="b-btn b-sms" href="sms:01036702271">💬 문자 상담</a>
-    <button class="b-btn b-kakao" type="button" onclick="kakaoInquiry()"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.2-.2 1.3-.8 2.6-1.6 3.5-.2.2 0 .6.3.5 2-.5 3.8-1.3 5-2.1.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>카톡 문의</button>
+    <a class="b-btn b-sms" href="sms:01036702271?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%8D%94%ED%9C%B4%EB%A8%BC%EC%B9%B4%20%EB%A0%8C%ED%8A%B8%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%28%ED%9D%AC%EB%A7%9D%20%EC%B0%A8%EC%A2%85%2F%EA%B8%B0%EA%B0%84%3A%20%29">💬 문자 상담</a>
+    <button class="b-btn b-kakao" type="button" onclick="kakaoInquiry()" title="번호 복사 후 카톡에서 검색"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.2-.2 1.3-.8 2.6-1.6 3.5-.2.2 0 .6.3.5 2-.5 3.8-1.3 5-2.1.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg><span id="barKakaoLabel">카톡복사</span></button>
     <a class="b-btn b-place" href="https://map.naver.com/p/search/%EB%8D%94%ED%9C%B4%EB%A8%BC%EC%B9%B4%20%ED%8C%90%EA%B5%90" target="_blank" rel="noopener">N 플레이스</a>
   </div>
 </div>
@@ -564,7 +572,7 @@
     <div class="field"><label>수령 지역 · 희망 날짜</label><input id="inqArea" type="text" placeholder="예: 판교역 / 1월 2일 ~ 1월 12일"></div>
     <div class="field"><label>추가 요청 (선택)</label><textarea id="inqMsg" placeholder="세금계산서 여부, 법인명, 딜리버리 요청 등"></textarea></div>
     <div class="field"><label>문자·카톡 전송용 문구</label><textarea id="inqPreview" class="copy-preview" readonly></textarea><p class="copy-hint">위 문구를 길게 눌러 복사하거나, 아래 버튼으로 바로 연락하세요.</p></div>
-    <div class="detail-actions"><a class="btn btn-blue" href="tel:01036702271">전화 연결</a><a class="btn" style="background:var(--navy);color:#fff;" href="sms:01036702271">문자 앱 열기</a></div>
+    <div class="detail-actions"><a class="btn btn-blue" href="tel:01036702271">전화 연결</a><a id="inqSmsLink" class="btn" style="background:var(--navy);color:#fff;" href="sms:01036702271">문자 앱 열기</a></div>
   </div>
 </div>
 <script>
@@ -622,6 +630,8 @@ function updatePreview() {
   let txt = `[더휴먼카 견적문의]\n차종: ${car}\n기간: ${period}\n지역·날짜: ${area}`;
   if (msg) txt += `\n내용: ${msg}`;
   document.getElementById('inqPreview').value = txt;
+  var smsLink = document.getElementById('inqSmsLink');
+  if (smsLink) smsLink.href = 'sms:01036702271?body=' + encodeURIComponent(txt);
 }
 ['inqCar', 'inqPeriod', 'inqArea', 'inqMsg'].forEach(id => {
   document.getElementById(id).addEventListener('input', updatePreview);
@@ -691,9 +701,15 @@ function kakaoInquiry() {
   }
   copyText(KAKAO_PHONE_RAW).then(function (ok) {
     showToast(ok
-      ? '유민재 이사 번호(' + KAKAO_PHONE + ')가 복사됐어요!\n카톡 친구 추가 후 편하게 문의 주세요.'
-      : '유민재 이사 번호: ' + KAKAO_PHONE + '\n카톡 친구 추가 후 문의 주세요.');
+      ? '유민재 이사 번호(' + KAKAO_PHONE + ')가 복사됐어요!\n카톡에서 검색해 문의 주세요.'
+      : '유민재 이사 번호: ' + KAKAO_PHONE + '\n카톡에서 검색해 문의 주세요.');
   });
+}
+if (KAKAO_OPENCHAT_URL) {
+  var hk = document.getElementById('heroKakaoLink');
+  if (hk) hk.textContent = '카톡 오픈채팅 바로가기';
+  var bk = document.getElementById('barKakaoLabel');
+  if (bk) bk.textContent = '카톡문의';
 }
 </script>
 </body>
